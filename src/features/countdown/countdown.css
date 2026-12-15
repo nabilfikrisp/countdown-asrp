@@ -1,0 +1,81 @@
+.countdown-area { position: relative; min-width: 0; grid-column: 1; grid-row: 2; padding: 2px 0 4px; }
+.timer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: clamp(7px, 1.1vw, 15px); }
+.timer-cell { position: relative; display: block; min-width: 0; }
+.time-unit { min-width: 0; text-align: center; animation: deal-in .48s steps(5, end) both; animation-delay: calc(var(--deal-index) * 120ms); }
+.digit-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(100px, 10vw, 142px);
+  border: 4px solid var(--ink);
+  background: var(--unit-color);
+  box-shadow: 5px 5px 0 var(--ink), inset 0 -8px 0 rgba(50, 29, 77, .1);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 8px 8px);
+}
+.digit-card::before, .digit-card::after { position: absolute; z-index: 1; width: 7px; height: 7px; background: var(--ink); content: ''; }
+.digit-card::before { top: 7px; left: 7px; }
+.digit-card::after { right: 7px; bottom: 7px; background: var(--card); }
+.unit-days { --unit-color: var(--lemon); }
+.unit-hours { --unit-color: var(--coral); }
+.unit-minutes { --unit-color: var(--sky); }
+.unit-seconds { --unit-color: var(--mint); }
+.digit-value { display: grid; grid-template-columns: repeat(var(--digit-count), minmax(0, 1fr)); align-items: center; justify-items: center; gap: clamp(3px, .5vw, 7px); width: 100%; height: clamp(72px, 7vw, 100px); padding: 0 5px; }
+.pixel-digit { display: block; width: min(100%, 64px); height: auto; aspect-ratio: 5 / 7; fill: var(--ink); shape-rendering: crispEdges; }
+.fold-line { position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: rgba(50, 29, 77, .28); transform: translateY(-1px); }
+.is-flipping .digit-card { animation: mechanical-flip 220ms steps(5, end); transform-origin: center; }
+.is-flipping .fold-line { animation: fold-shadow 220ms steps(3, end); }
+.unit-label { display: block; margin-top: 10px; color: var(--ink); font-size: clamp(.9rem, 1.2vw, 1.05rem); font-weight: 700; line-height: 1.05; }
+.timer-colon { position: absolute; top: 35%; left: -13px; z-index: 2; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 700; line-height: 1; }
+.has-accent .digit-card { outline: 4px solid var(--purple); outline-offset: 3px; }
+.has-accent .digit-value { animation: accent-pop 300ms steps(4, end); }
+.target-date { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 2px 7px; margin: 22px 0 0; color: #49365e; font-size: .98rem; font-weight: 600; line-height: 1.4; }
+.target-date time { text-decoration: underline; text-decoration-color: #a77b16; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.target-date > span:last-child { color: #49365e; font-size: .9rem; }
+.date-pin { width: 9px; height: 9px; margin-right: 3px; background: var(--purple); box-shadow: 3px 3px 0 var(--ink); }
+.is-final-countdown .timer-grid { grid-template-columns: minmax(0, 190px); justify-content: center; }
+.is-final-countdown .timer-cell:not(:last-child) { display: none; }
+.is-final-countdown .timer-cell:last-child { margin: 0; }
+.is-final-countdown .timer-colon { display: none; }
+.is-final-countdown .seconds-focus .digit-card { min-height: clamp(110px, 14vw, 170px); transform: scale(1.08); box-shadow: 6px 6px 0 var(--ink), inset 0 -8px 0 rgba(50, 29, 77, .1); }
+.rollover-accent { position: absolute; z-index: 2; top: 25px; left: 87%; width: 11px; height: 11px; border: 2px solid var(--ink); background: var(--purple); opacity: 0; animation: accent-travel 420ms steps(5, end) both; }
+.rollover-accent.to-days { --accent-left: 7%; }
+.rollover-accent.to-hours { --accent-left: 32%; }
+.rollover-accent.to-minutes { --accent-left: 58%; }
+
+@keyframes deal-in { from { opacity: .25; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mechanical-flip { 0% { transform: rotateX(0); filter: drop-shadow(0 0 0 rgba(50, 29, 77, 0)); } 45% { transform: rotateX(-80deg); filter: drop-shadow(0 6px 0 rgba(50, 29, 77, .3)); } 100% { transform: rotateX(0); filter: drop-shadow(0 0 0 rgba(50, 29, 77, 0)); } }
+@keyframes fold-shadow { 0%, 100% { opacity: .28; } 45% { opacity: .85; height: 5px; } }
+@keyframes accent-pop { 50% { transform: translateY(-3px); } }
+@keyframes accent-travel { 10% { opacity: 1; } 100% { left: var(--accent-left); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .countdown-area { grid-column: 1; grid-row: 2; padding: 0 0 4px; }
+  .digit-card { min-height: clamp(86px, 19vw, 112px); border-width: 3px; box-shadow: 4px 4px 0 var(--ink), inset 0 -6px 0 rgba(50, 29, 77, .1); }
+  .digit-value { gap: 3px; height: clamp(44px, 12vw, 56px); padding-inline: 3px; }
+  .pixel-digit { width: min(100%, 40px); }
+  .timer-grid { gap: clamp(5px, 1.6vw, 9px); }
+  .timer-colon { left: -10px; font-size: 1.4rem; }
+  .unit-label { margin-top: 9px; font-size: clamp(.78rem, 3vw, .96rem); }
+  .target-date { justify-content: center; gap: 1px 5px; margin-top: 17px; font-size: .9rem; text-align: center; }
+  .target-date > span:last-child { width: 100%; margin-top: 1px; font-size: .82rem; }
+  .rollover-accent { top: 18px; }
+  .is-final-countdown .seconds-focus .digit-card { min-height: clamp(104px, 24vw, 132px); }
+  .is-final-countdown .seconds-focus .digit-value { height: clamp(64px, 16vw, 80px); }
+  .is-final-countdown .seconds-focus .pixel-digit { width: min(100%, 64px); }
+}
+@media (max-width: 390px) {
+  .digit-card { min-height: 78px; }
+  .digit-value { gap: 2px; height: clamp(38px, 12vw, 45px); padding-inline: 2px; }
+  .pixel-digit { width: min(100%, 34px); }
+  .timer-colon { left: -8px; font-size: 1.1rem; }
+  .unit-label { font-size: .74rem; }
+  .target-date { font-size: .83rem; }
+}
+@media (max-width: 760px) {
+  .rollover-accent.to-days { --accent-left: 5%; }
+  .rollover-accent.to-hours { --accent-left: 30%; }
+  .rollover-accent.to-minutes { --accent-left: 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-flipping .digit-card, .has-accent .digit-value { animation: none; }
+}

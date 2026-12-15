@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../fonts/bricolage-grotesque.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('../fonts/nunito.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'Nunito', sans-serif;
+  color: #321d4d;
+  background: #fff4d4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #321d4d;
+  --paper: #fff4d4;
+  --card: #fff9e8;
+  --lemon: #ffd84f;
+  --coral: #f27d68;
+  --sky: #8ed8f2;
+  --mint: #85daa2;
+  --purple: #9b6bef;
+  --rule: 3px solid var(--ink);
+}

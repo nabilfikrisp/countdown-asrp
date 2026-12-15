@@ -1,0 +1,8 @@
+.edge-stars { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; fill: var(--purple); opacity: .8; shape-rendering: crispEdges; pointer-events: none; }
+.edge-stars-mobile { display: none; }
+.edge-stars path:nth-child(2), .edge-stars rect:nth-of-type(odd) { fill: var(--coral); }
+.edge-stars path:nth-child(3), .edge-stars rect:nth-of-type(even) { fill: var(--sky); }
+@media (max-width: 760px) {
+  .edge-stars:not(.edge-stars-mobile) { display: none; }
+  .edge-stars-mobile { display: block; }
+}
