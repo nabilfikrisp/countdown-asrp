@@ -36,7 +36,11 @@ export function Mascot({ revealed, animate = false }: MascotProps) {
   }, []);
 
   return (
-    <div className={`mascot-wrap ${revealed && animate ? 'mascot-revealed' : ''}`} aria-hidden="true">
+    <div
+      className={`mascot-wrap ${revealed && animate ? 'mascot-revealed' : ''}`}
+      data-phase={revealed ? 'reveal' : 'countdown'}
+      aria-hidden="true"
+    >
       <div ref={art} className="mascot-art" data-idle-ready={loadedSheet === sheet}>
         <img className="mascot-still" src={revealed ? revealMascot : countdownMascot} alt="" />
         <div className="mascot-idle-window">

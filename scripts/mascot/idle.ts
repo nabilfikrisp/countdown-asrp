@@ -15,6 +15,21 @@ const poses = [
   { breath: 0, elbow: 0, wrist: 2 },
 ];
 
+const headX = (headLayout.x - bodyGrid.x) / headLayout.scale;
+const headY = (headLayout.y - bodyGrid.y) / headLayout.scale;
+
+function drawHead(sheet: RgbaPng, head: RgbaPng, frameX: number): void {
+  for (let y = 0; y < head.height; y += 1) {
+    for (let x = 0; x < head.width; x += 1) {
+      const source = (y * head.width + x) * 4;
+      if (head.pixels[source + 3]) {
+        const target = ((y + headY) * sheet.width + frameX + x + headX) * 4;
+        head.pixels.copy(sheet.pixels, target, source, source + 4);
+      }
+    }
+  }
+}
+
 function clampWeight(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
@@ -31,8 +46,7 @@ export function drawIdleSheet(body: RgbaPng, lanyard: RgbaPng, head: RgbaPng): R
   const width = frameWidth * poses.length;
   const { height } = body;
   const pixels = Buffer.alloc(width * height * 4);
-  const headX = (headLayout.x - bodyGrid.x) / headLayout.scale;
-  const headY = (headLayout.y - bodyGrid.y) / headLayout.scale;
+  const sheet = { width, height, pixels };
 
   for (const [frame, { breath, elbow, wrist }] of poses.entries()) {
     const frameX = frame * frameWidth;
@@ -57,16 +71,38 @@ export function drawIdleSheet(body: RgbaPng, lanyard: RgbaPng, head: RgbaPng): R
       }
     }
 
-    for (let y = 0; y < head.height; y += 1) {
-      for (let x = 0; x < head.width; x += 1) {
-        const source = (y * head.width + x) * 4;
-        if (head.pixels[source + 3]) {
-          const target = ((y + headY) * width + frameX + x + headX) * 4;
-          head.pixels.copy(pixels, target, source, source + 4);
-        }
-      }
+    drawHead(sheet, head, frameX);
+  }
+
+  return sheet;
+}
+
+export function drawRevealIdleSheet(body: RgbaPng, head: RgbaPng): RgbaPng {
+  const frameWidth = bodyGrid.width + 6;
+  const width = frameWidth * 2;
+  const { height } = body;
+  const pixels = Buffer.alloc(width * height * 4);
+  const sheet = { width, height, pixels };
+
+  for (let y = 0; y < height; y += 1) {
+    const row = y * body.width * 4;
+    const frameRow = y * width * 4;
+    body.pixels.copy(pixels, frameRow, row, row + body.width * 4);
+    body.pixels.copy(pixels, frameRow + frameWidth * 4, row, row + body.width * 4);
+  }
+
+  // The breath raises only the middle of the shirt by one pixel.
+  for (let y = 47; y < 63; y += 1) {
+    for (let x = 12; x < 38; x += 1) {
+      const torso = clampWeight((x - 11) / 7) * clampWeight((39 - x) / 6);
+      const rise = Math.round(torso * clampWeight((y - 46) / 4) * clampWeight((64 - y) / 10));
+      const source = ((y + rise) * body.width + x) * 4;
+      const target = (y * width + frameWidth + x) * 4;
+      body.pixels.copy(pixels, target, source, source + 4);
     }
   }
 
-  return { width, height, pixels };
+  drawHead(sheet, head, 0);
+  drawHead(sheet, head, frameWidth);
+  return sheet;
 }

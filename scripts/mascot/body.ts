@@ -91,11 +91,9 @@ export function drawBody(): RgbaPng {
   return layer;
 }
 
-export function drawLanyard(revealed: boolean): RgbaPng {
+export function drawLanyard(): RgbaPng {
   const layer = emptyLayer();
-  const colors: readonly Color[] = revealed
-    ? [[67, 111, 234], [117, 75, 208], [218, 69, 84]]
-    : [[221, 242, 76], [197, 224, 61], [165, 202, 56]];
+  const colors: readonly Color[] = [[221, 242, 76], [197, 224, 61], [165, 202, 56]];
 
   for (let step = 0; step < 9; step += 1) {
     const color = colors[Math.floor(step / 3)]!;

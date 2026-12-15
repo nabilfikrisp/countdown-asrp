@@ -29,6 +29,12 @@
   animation: mascot-idle 2s steps(1, end) infinite paused;
 }
 
+.mascot-wrap[data-phase='reveal'] .mascot-idle-sheet {
+  width: 200%;
+  animation-name: mascot-reveal-idle;
+  animation-duration: 2.8s;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .mascot-art[data-idle-ready='true'] .mascot-still { visibility: hidden; }
   .mascot-art[data-idle-ready='true'] .mascot-idle-window { display: block; }
@@ -47,6 +53,11 @@
   56% { transform: translateX(-70%); }
   64.5% { transform: translateX(-80%); }
   73% { transform: translateX(-90%); }
+}
+
+@keyframes mascot-reveal-idle {
+  0%, 40.714%, 100% { transform: translateX(0); }
+  22.143% { transform: translateX(-50%); }
 }
 
 @keyframes mascot-arrive {

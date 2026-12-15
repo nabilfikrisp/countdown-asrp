@@ -41,10 +41,10 @@ Use square corners, stepped clipped corners, dark 3px outlines, small pixel mark
 
 Cards deal in from days to seconds on load. Changed digits flip on the center line in 220ms; a rollover accent travels toward the largest changed unit. In the last ten seconds, the seconds tile takes focus and the multicolor ribbon unfurls. At zero, the ribbon sweeps up to uncover the greeting while edge confetti clears in under two seconds.
 
-The mascot runs a two-second idle loop in both states. The shoulders lift gently and the raised hand follows the elbow, with the portrait and feet held in place. The loop pauses when the mascot is offscreen or the tab is hidden.
+During the countdown, the mascot runs a two-second idle loop. The shoulders lift gently and the raised hand follows the elbow, with the portrait and feet held in place. After the reveal, the torso rises one pixel briefly in a 2.8-second breathing loop while the pose holds. Both loops pause when the mascot is offscreen or the tab is hidden.
 
 With reduced motion, the digits update in place, the ribbon and mascot stay static, confetti and sweeping motion are removed, and the greeting uses a short fade.
 
 ## Mascot assets
 
-`assets/office-worker-mascot.png` is used during the countdown. `assets/office-worker-mascot-reveal.png` is used at and after the reveal. Both sprites share a pixelated portrait head and a waving body drawn on the same grid. The lanyard color changes at the reveal. The [mascot generator](scripts/mascot/README.md) rebuilds both PNGs from the saved head layer and body artwork.
+`assets/office-worker-mascot.png` shows the mint-shirt mascot waving during the countdown. `assets/office-worker-mascot-reveal.png` shows the long-sleeve ivory shirt, a confident pose, and a blue-to-red lanyard with a compact black badge. The [mascot generator](scripts/mascot/README.md) rebuilds both sprites and their idle sheets from the shared portrait and body artwork.
