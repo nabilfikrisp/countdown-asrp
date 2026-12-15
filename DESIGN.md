@@ -41,7 +41,9 @@ Use square corners, stepped clipped corners, dark 3px outlines, small pixel mark
 
 Cards deal in from days to seconds on load. Changed digits flip on the center line in 220ms; a rollover accent travels toward the largest changed unit. In the last ten seconds, the seconds tile takes focus and the multicolor ribbon unfurls. At zero, the ribbon sweeps up to uncover the greeting while edge confetti clears in under two seconds.
 
-With reduced motion, the digits update in place, the ribbon stays static during the final ten seconds, confetti and spatial movement are removed, and the greeting uses a short fade.
+The mascot runs a two-second idle loop in both states. The shoulders lift gently and the raised hand follows the elbow, with the portrait and feet held in place. The loop pauses when the mascot is offscreen or the tab is hidden.
+
+With reduced motion, the digits update in place, the ribbon and mascot stay static, confetti and sweeping motion are removed, and the greeting uses a short fade.
 
 ## Mascot assets
 

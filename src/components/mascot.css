@@ -1,0 +1,55 @@
+.mascot-art {
+  position: relative;
+  filter: drop-shadow(5px 5px 0 var(--ink));
+}
+
+.mascot-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.mascot-idle-window {
+  position: absolute;
+  /* The frame is the maker's 62×108 grid at (283, 104) inside the 1122×1402 sprite. */
+  top: calc(104 / 1402 * 100%);
+  left: calc(283 / 1122 * 100%);
+  width: calc(744 / 1122 * 100%);
+  height: calc(1296 / 1402 * 100%);
+  display: none;
+  overflow: hidden;
+}
+
+.mascot-idle-sheet {
+  display: block;
+  width: 1000%;
+  height: 100%;
+  image-rendering: pixelated;
+  animation: mascot-idle 2s steps(1, end) infinite paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-art[data-idle-ready='true'] .mascot-still { visibility: hidden; }
+  .mascot-art[data-idle-ready='true'] .mascot-idle-window { display: block; }
+  .mascot-art[data-idle-visible='true'] .mascot-idle-sheet { animation-play-state: running; }
+  .mascot-revealed .mascot-art { animation: mascot-arrive .48s steps(5, end) both; }
+}
+
+@keyframes mascot-idle {
+  0%, 81%, 100% { transform: translateX(0); }
+  6.5% { transform: translateX(-10%); }
+  13% { transform: translateX(-20%); }
+  21% { transform: translateX(-30%); }
+  28.5% { transform: translateX(-40%); }
+  39% { transform: translateX(-50%); }
+  47.5% { transform: translateX(-60%); }
+  56% { transform: translateX(-70%); }
+  64.5% { transform: translateX(-80%); }
+  73% { transform: translateX(-90%); }
+}
+
+@keyframes mascot-arrive {
+  from { opacity: .55; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

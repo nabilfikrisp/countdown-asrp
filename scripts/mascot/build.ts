@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bodyGrid, drawBody, drawLanyard } from './body';
 import { headLayout } from './head-layout';
+import { drawIdleSheet } from './idle';
 import { decodePng, encodePng, type RgbaPng } from './png';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -69,22 +70,30 @@ function main(): void {
   const spriteHeight = 1402;
   const body = drawBody();
   const variants = [
-    { filename: 'office-worker-mascot.png', revealed: false },
-    { filename: 'office-worker-mascot-reveal.png', revealed: true },
+    { filename: 'office-worker-mascot', revealed: false },
+    { filename: 'office-worker-mascot-reveal', revealed: true },
   ];
 
   for (const { filename, revealed } of variants) {
+    const lanyard = drawLanyard(revealed);
     const sprite = { width: spriteWidth, height: spriteHeight, pixels: Buffer.alloc(spriteWidth * spriteHeight * 4) };
     placeLayer(sprite, body, bodyGrid.x, bodyGrid.y);
-    placeLayer(sprite, drawLanyard(revealed), bodyGrid.x, bodyGrid.y);
+    placeLayer(sprite, lanyard, bodyGrid.x, bodyGrid.y);
     placeLayer(sprite, head, headLayout.x, headLayout.y);
-    const outputPath = path.join(options.directory, filename);
-    encodePng(sprite, outputPath);
-    console.log(`Wrote ${outputPath}`);
-    if (options.compareDirectory) {
-      const rebuilt = decodePng(outputPath);
-      const expected = decodePng(path.join(options.compareDirectory, filename));
-      assertPixelMatch(rebuilt, expected, filename);
+
+    const exports = [
+      { name: `${filename}.png`, image: sprite },
+      { name: `${filename}-idle.png`, image: drawIdleSheet(body, lanyard, head) },
+    ];
+    for (const { name, image } of exports) {
+      const outputPath = path.join(options.directory, name);
+      encodePng(image, outputPath);
+      console.log(`Wrote ${outputPath}`);
+      if (options.compareDirectory) {
+        const rebuilt = decodePng(outputPath);
+        const expected = decodePng(path.join(options.compareDirectory, name));
+        assertPixelMatch(rebuilt, expected, name);
+      }
     }
   }
 }

@@ -54,13 +54,11 @@
 @keyframes ribbon-unfurl { to { clip-path: inset(0); opacity: 1; transform: translate(-50%, 0) rotate(-4deg); } }
 @keyframes ribbon-sweep { to { transform: translate(-50%, -140vh) rotate(-4deg); } }
 @keyframes card-reveal { from { opacity: .4; clip-path: inset(0 0 100% 0); transform: translateY(12px); } to { opacity: 1; clip-path: inset(0); transform: translateY(0); } }
-@keyframes mascot-arrive { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes confetti-fall { 0% { transform: translateY(-12px); opacity: 0; } 8% { opacity: 1; } 100% { transform: translateY(108vh); opacity: 0; } }
 
 @media (max-width: 760px) {
   .party-layout.party-layout-revealed { width: min(560px, 100%); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 5px; }
   .party-layout-revealed .mascot-wrap { grid-column: 1; grid-row: 2; width: 132px; margin: -2px auto 0; }
-  .party-layout-revealed .mascot-wrap img { max-height: 190px; }
   .greeting-card { grid-column: 1; grid-row: 1; padding: 44px 24px 30px; border-width: 3px; box-shadow: 5px 5px 0 var(--ink); }
   .greeting-card h1 { font-size: clamp(2.7rem, 10vw, 3.9rem); }
   .new-title { margin-top: 15px; font-size: clamp(1.55rem, 6vw, 2rem); }
@@ -86,6 +84,5 @@
   .party-ribbon-unfurl { clip-path: none; opacity: 1; transform: translate(-50%, 0) rotate(-4deg); animation: none; }
   .party-ribbon-sweep, .confetti { display: none; }
   .confetti i { animation: none; }
-  .party-layout-revealed .mascot-wrap img { animation: none; }
 }
 @keyframes reduced-card-fade { from { opacity: .65; } to { opacity: 1; } }
