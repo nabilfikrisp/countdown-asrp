@@ -11,6 +11,10 @@ npm run dev
 
 Vite prints the local address. Run `npm run typecheck` to check TypeScript and `npm test` for countdown behavior checks. Build the static site with `npm run build`; the deployable files are written to `dist/`. Preview that build with `npm run preview`.
 
+## Deploy to GitHub Pages
+
+Run `pnpm run deploy` to build the site and publish `dist/` to the `gh-pages` branch on `origin`. In the GitHub repository's Pages settings, select **Deploy from a branch** with `gh-pages` and `/(root)`. Use `pnpm run redeploy` to build and publish subsequent updates.
+
 ## Code layout
 
 `src/main.tsx` only starts React and loads global styles. `src/app` composes the page, `src/config` owns typed runtime loading and validation, `src/features/countdown` separates pure time math, the clock hook, and timer UI, and `src/features/reveal` owns the greeting and reveal effects. The reusable mascot is in `src/components`; shared tokens and base styles are in `src/styles`, with countdown and reveal styles beside their features.
