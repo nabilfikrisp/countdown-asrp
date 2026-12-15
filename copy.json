@@ -1,0 +1,13 @@
+{
+  "name": "asrop",
+  "jobTitle": "Internal BTN",
+  "heading": "Congrats, bro!",
+  "openingLine": "Bentar lagi ada kabar gede buat {name} nih!",
+  "congratulationsMessage": "Udah bukan kroco lagi nih wkwkwk. Bangga sama lo, {name}!",
+  "timeUnits": {
+    "days": "hari",
+    "hours": "jam",
+    "minutes": "menit",
+    "seconds": "detik"
+  }
+}
